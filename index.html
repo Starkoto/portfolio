@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stanislav Denev — Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --text: #e8e8e8;
+            --text-muted: #6b6b6b;
+            --accent: #c9ff57;
+            --card-bg: #111111;
+            --border: #1f1f1f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 100px;
+            animation: fadeUp 0.8s ease-out;
+        }
+
+        .name {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .name span {
+            color: var(--accent);
+        }
+
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            max-width: 520px;
+            margin-bottom: 32px;
+        }
+
+        .links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.2s ease;
+            position: relative;
+        }
+
+        .links a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .links a:hover {
+            color: var(--text);
+        }
+
+        .links a:hover::after {
+            width: 100%;
+        }
+
+        /* Section titles */
+        .section-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+
+        /* Projects */
+        .projects {
+            margin-bottom: 100px;
+        }
+
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .project {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeUp 0.8s ease-out backwards;
+        }
+
+        .project:nth-child(1) { animation-delay: 0.1s; }
+        .project:nth-child(2) { animation-delay: 0.15s; }
+        .project:nth-child(3) { animation-delay: 0.2s; }
+        .project:nth-child(4) { animation-delay: 0.25s; }
+        .project:nth-child(5) { animation-delay: 0.3s; }
+        .project:nth-child(6) { animation-delay: 0.35s; }
+
+        .project:hover {
+            border-color: var(--accent);
+        }
+
+        .project.expanded {
+            border-color: var(--accent);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .project-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.4rem;
+            font-weight: 400;
+        }
+
+        .project-arrow {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        .project:hover .project-arrow {
+            color: var(--accent);
+        }
+
+        .project.expanded .project-arrow {
+            transform: rotate(45deg);
+            color: var(--accent);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            max-width: 600px;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tech-tag {
+            font-size: 0.7rem;
+            padding: 4px 10px;
+            background: rgba(201, 255, 87, 0.08);
+            color: var(--accent);
+            border-radius: 4px;
+            letter-spacing: 0.02em;
+        }
+
+        /* Expandable content */
+        .project-details {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, margin-top 0.4s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+
+        .project.expanded .project-details {
+            max-height: 800px;
+            margin-top: 24px;
+            opacity: 1;
+        }
+
+        .project-details-inner {
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+        }
+
+        .project-details p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .project-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .project-images img {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            transition: border-color 0.3s ease;
+        }
+
+        .project-images img:hover {
+            border-color: var(--accent);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+        }
+
+        .project-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: opacity 0.2s ease;
+        }
+
+        .project-links a:hover {
+            opacity: 0.7;
+        }
+
+        /* Skills */
+        .skills {
+            margin-bottom: 100px;
+            animation: fadeUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+        }
+
+        .skill-group h3 {
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+            color: var(--text);
+        }
+
+        .skill-group ul {
+            list-style: none;
+        }
+
+        .skill-group li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        /* About */
+        .about {
+            margin-bottom: 100px;
+            animation: fadeUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        .about-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        .about-text p {
+            margin-bottom: 16px;
+        }
+
+        .about-details {
+            font-size: 0.85rem;
+        }
+
+        .about-details dt {
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 4px;
+        }
+
+        .about-details dd {
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+
+        /* Contact */
+        .contact {
+            animation: fadeUp 0.8s ease-out 0.7s backwards;
+        }
+
+        .contact-text {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            max-width: 500px;
+            line-height: 1.4;
+        }
+
+        .contact-text a {
+            color: var(--accent);
+            text-decoration: none;
+            position: relative;
+        }
+
+        .contact-text a::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent);
+            opacity: 0.3;
+        }
+
+        .contact-text a:hover::after {
+            opacity: 1;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 80px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            animation: fadeUp 0.8s ease-out 0.8s backwards;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 48px 20px;
+            }
+            
+            header, .projects, .skills, .about {
+                margin-bottom: 64px;
+            }
+
+            .project {
+                padding: 20px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .project-images {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="name">Stanislav Denev<span>.</span></h1>
+            <p class="tagline">Computer Science student with a particular interest in machine learning, game dev, and mobile apps. Usually working on whatever seems interesting at the time.</p>
+            <div class="links">
+                <a href="https://github.com/Starkoto" target="_blank">GitHub</a>
+                <a href="mailto:stanislavdenev3@gmail.com">Email</a>
+            </div>
+        </header>
+
+        <section class="projects">
+            <p class="section-label">Projects</p>
+            <div class="project-list">
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">University Thesis</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">Adaptive pathfinding algorithm for continuously learning agents in a traffic network, aimed at detecting road congestion. Agents improve their routing decisions over time by learning from the environment.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">In Progress</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                            <!-- Add images like this:
+                            <div class="project-images">
+                                <img src="path/to/image1.png" alt="Screenshot 1">
+                                <img src="path/to/image2.png" alt="Screenshot 2">
+                            </div>
+                            -->
+                            <!-- Add links like this:
+                            <div class="project-links">
+                                <a href="#">View on GitHub →</a>
+                                <a href="#">Live Demo →</a>
+                            </div>
+                            -->
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">Collaborative Game</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">Team project building a 2D metroidvania-style game. Responsible for game logic, design, and core development.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">LibGDX</span>
+                        <span class="tech-tag">Team Project</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">LU Connect</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">Secure, real-time chat application with encrypted messaging, file transfers, and multithreaded client handling.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Multithreading</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">Budget Tracker</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">Mobile app for tracking expenses and managing personal finances. Clean UI, local storage, and still actively adding features.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Dart</span>
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Mobile</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">Game Jam Entries</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">Two team game jam entries built under 48-hour deadlines. Fast prototyping, creative problem-solving, and working as both developer and designer.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">GDScript</span>
+                        <span class="tech-tag">Godot</span>
+                        <span class="tech-tag">Team Project</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project" onclick="toggleProject(this)">
+                    <div class="project-header">
+                        <h2 class="project-title">Solo Game Project</h2>
+                        <span class="project-arrow">↗</span>
+                    </div>
+                    <p class="project-desc">A personal game development project currently in the works. More details coming soon.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">GDScript</span>
+                        <span class="tech-tag">Godot</span>
+                        <span class="tech-tag">Work in Progress</span>
+                    </div>
+                    <div class="project-details">
+                        <div class="project-details-inner">
+                            <p>More details about this project coming soon.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="skills">
+            <p class="section-label">Tech I Work With</p>
+            <div class="skills-grid">
+                <div class="skill-group">
+                    <h3>Languages</h3>
+                    <ul>
+                        <li>Python</li>
+                        <li>C / C++ / C#</li>
+                        <li>Java</li>
+                        <li>Dart</li>
+                        <li>SQL</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Frameworks & Tools</h3>
+                    <ul>
+                        <li>Flutter</li>
+                        <li>LibGDX</li>
+                        <li>Godot</li>
+                        <li>Git</li>
+                    </ul>
+                </div>
+                <div class="skill-group">
+                    <h3>Areas of Interest</h3>
+                    <ul>
+                        <li>Machine Learning</li>
+                        <li>Game Development</li>
+                        <li>Mobile Apps</li>
+                        <li>Computer Vision</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="about">
+            <p class="section-label">About</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I'm finishing up my Computer Science degree at Lancaster University, where I've been learning about AI, distributed systems, computer vision, and software design.</p>
+                    <p>Currently, I'm developing an adaptive pathfinding algorithm for my bachelor's thesis. Rather than using static algorithms, I've been building agents that learn from live traffic patterns to navigate more efficiently over time. I've really enjoyed the mental challenge of this project; it has been a true test of everything I know about software design and development.</p>
+                </div>
+                <dl class="about-details">
+                    <dt>Currently</dt>
+                    <dd>Final year @ Lancaster University</dd>
+                    <dt>Graduating</dt>
+                    <dd>August 2026</dd>
+                    <dt>Location</dt>
+                    <dd>Germany / Bulgaria</dd>
+                    <dt>Languages</dt>
+                    <dd>English, Bulgarian</dd>
+                </dl>
+            </div>
+        </section>
+
+        <section class="contact">
+            <p class="section-label">Contact me</p>
+            <p class="contact-text">Open to internships or collaborations. Reach me at <a href="mailto:stanislavdenev3@gmail.com">stanislavdenev3@gmail.com</a></p>
+        </section>
+
+        <footer>
+            <div class="status">
+                <span class="status-dot"></span>
+                <span>Open to work</span>
+            </div>
+            <span>© 2026 Stanislav Denev</span>
+        </footer>
+    </div>
+
+    <script>
+        function toggleProject(element) {
+            element.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>
