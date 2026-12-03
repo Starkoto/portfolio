@@ -17,8 +17,12 @@
             --ink-faint: #7a7466;
             --spot: #1b1914;
             --rule: #1b1914;
-            --gutter: 34px;
-            --row-space: 44px;
+            --gutter: 2.1rem;
+            --row-space: 2.75rem;
+        }
+
+        html {
+            font-size: clamp(16px, 0.45vw + 10px, 22px);
         }
 
         * {
@@ -50,9 +54,9 @@
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 74rem;
             margin: 0 auto;
-            padding: 36px 32px 48px;
+            padding: 2.25rem 2rem 3rem;
         }
 
         /* Masthead */
@@ -112,8 +116,8 @@
             font-style: italic;
             font-size: clamp(1rem, 1.6vw, 1.2rem);
             color: var(--ink-soft);
-            max-width: 720px;
-            margin: 0 auto 18px;
+            max-width: 45rem;
+            margin: 0 auto 1.1rem;
             line-height: 1.45;
         }
 
@@ -321,7 +325,7 @@
         }
 
         .project-details p {
-            font-size: 0.95rem;
+            font-size: 1rem;
             line-height: 1.75;
             text-align: justify;
             hyphens: auto;
@@ -383,7 +387,7 @@
         }
 
         .lead-text p {
-            font-size: 0.95rem;
+            font-size: 1rem;
             line-height: 1.75;
             text-align: justify;
             hyphens: auto;
@@ -659,7 +663,7 @@
         }
 
         .about-text p {
-            font-size: 0.98rem;
+            font-size: 1.02rem;
             line-height: 1.75;
             text-align: justify;
             hyphens: auto;
