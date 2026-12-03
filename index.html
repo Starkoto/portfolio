@@ -54,6 +54,36 @@
             color: var(--paper);
         }
 
+        body {
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            box-shadow: inset 0 0 120px rgba(90, 70, 30, 0.14);
+        }
+
+        .fold {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 100vh;
+            height: 14px;
+            margin-top: -7px;
+            pointer-events: none;
+            z-index: 40;
+            background: linear-gradient(to bottom,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.55) 42%,
+                rgba(70, 55, 25, 0.16) 52%,
+                rgba(70, 55, 25, 0.05) 62%,
+                rgba(255, 255, 255, 0) 100%);
+        }
+
         .container {
             max-width: 74rem;
             margin: 0 auto;
@@ -151,7 +181,7 @@
 
         .links a {
             text-decoration: none;
-            padding: 0 12px;
+            padding: 0 12px 3px;
             border-left: 1px solid var(--ink-faint);
             transition: color 0.2s ease;
         }
@@ -161,10 +191,29 @@
             padding-left: 0;
         }
 
-        .links a:hover {
-            color: var(--spot);
-            text-decoration: underline;
-            text-underline-offset: 3px;
+        .links a:hover,
+        .more a:hover,
+        .contact-text a:hover {
+            text-decoration: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.6 C 18 1.8, 34 4.6, 52 3.1 S 86 1.6, 103 3.5 S 116 4.2, 119 2.6' fill='none' stroke='%231b1914' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: 100% 6px;
+            background-position: 0 100%;
+        }
+
+        .more a:hover {
+            border-bottom-color: transparent;
+        }
+
+        .project-title,
+        .story-title {
+            transition: text-shadow 0.25s ease;
+        }
+
+        .project:hover > .project-title,
+        .project:hover .feature-head .project-title,
+        .story:hover .story-title {
+            text-shadow: 0 0 0.5px var(--ink), 0 0 0.5px var(--ink);
         }
 
         .edition {
@@ -396,9 +445,7 @@
             color: var(--spot);
         }
 
-        .more a:hover {
-            color: var(--spot);
-        }
+
 
         /* Lead story layout */
         .lead-body {
@@ -443,6 +490,30 @@
             line-height: 0;
             vertical-align: -0.38em;
             margin-right: 2px;
+        }
+
+        .lead-text .jump {
+            text-align: right;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: -4px;
+        }
+
+        .jump a {
+            text-decoration: none;
+            padding-bottom: 2px;
+        }
+
+        .jump a::after {
+            content: ' \203A';
+            font-style: normal;
+        }
+
+        .jump a:hover {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.6 C 18 1.8, 34 4.6, 52 3.1 S 86 1.6, 103 3.5 S 116 4.2, 119 2.6' fill='none' stroke='%231b1914' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-size: 100% 6px;
+            background-position: 0 100%;
         }
 
         .lead-side figure {
@@ -530,11 +601,12 @@
             border: 1px solid var(--ink);
             padding: 3px;
             background: var(--paper-dark);
-            filter: sepia(14%);
+            filter: grayscale(100%) contrast(1.08) sepia(12%);
+            transition: filter 0.4s ease;
             cursor: zoom-in;
         }
 
-        .project-images img.full {
+        .project-images img:hover {
             filter: none;
         }
 
@@ -761,8 +833,8 @@
             word-break: break-word;
         }
 
-        .contact-text a:hover {
-            text-decoration-thickness: 2px;
+        .contact-text a {
+            padding-bottom: 4px;
         }
 
         /* Footer */
@@ -956,6 +1028,7 @@
     </style>
 </head>
 <body>
+    <div class="fold" aria-hidden="true"></div>
     <div class="container">
         <header>
             <div class="folio">
@@ -1014,6 +1087,7 @@
                             <p class="pull-quote">A relatively simple extension to a well-established algorithm can produce more realistic driver behaviour.</p>
                             <p>I tested it against standard A* in a set of controlled experiments. A single adaptive driver learned to avoid a congested road and cut its trip time by 8.57%. In a full run with 80 drivers on an irregular network, the adaptive population finished trips 5.7% faster and spread traffic onto roads that A* drivers ignored.</p>
                             <p>A mixed population of explorers, habitual, cautious and balanced drivers did best of all, beating both A* and a population of identical adaptive drivers. The simulation also reproduced Braess's Paradox, which validates it against established traffic theory. It also exposed a limitation: queuing time is not stored in memory, so the drivers could not learn their way out of it.</p>
+                            <p class="jump"><a href="files/Adaptive_Pathfinding_with_Learning_Agents.pdf#page=28" target="_blank" rel="noopener">Continued on page 20</a></p>
                         </div>
                         <div class="lead-side">
                             <figure>
@@ -1048,7 +1122,7 @@
                         <div class="project-details">
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/halftone/CG_screenshot21.png" data-full="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
+                                    <img src="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
                                 </div>
                                 <p class="caption">Exploring one of the game's interconnected levels.</p>
                             </div>
@@ -1070,7 +1144,7 @@
                         <div class="project-details">
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/halftone/luconnect_screenshot2.png" data-full="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
+                                    <img src="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
                                 </div>
                                 <p class="caption">Chat history in the Tkinter client.</p>
                             </div>
@@ -1101,9 +1175,9 @@
                             </div>
                             <div class="shot">
                                 <div class="project-images phones">
-                                    <img src="images/halftone/budget_screenshot1.png" data-full="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
-                                    <img src="images/halftone/budget_screenshot21.png" data-full="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
-                                    <img src="images/halftone/budget_screenshot3.png" data-full="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
+                                    <img src="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
+                                    <img src="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
+                                    <img src="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
                                 </div>
                                 <p class="caption">Daily budget, adding an expense, and recent spending.</p>
                             </div>
@@ -1152,8 +1226,8 @@
                             <p>A spatial deduction puzzle game where you piece together clues from journal entries to find hidden mask fragments. My most recent game jam and first solo entry - I handled the story, art, and programming myself.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/halftone/gamejam_screenshot5.png" data-full="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
-                                    <img src="images/halftone/gamejam_screenshot6.png" data-full="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
+                                    <img src="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
+                                    <img src="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
                                 </div>
                                 <p class="caption">The journal and the map where the mask fragments are hidden.</p>
                             </div>
@@ -1163,7 +1237,7 @@
                             <p>A 2D platformer where you play as an otter escaping a forest fire. A heat meter constantly rises in the sun - hide in shadows to cool down and survive. This was my first game jam, made in 48 hours for a speedrunning-themed game jam with a team of two. I handled all the art myself.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/halftone/gamejam_screenshot1.png" data-full="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
+                                    <img src="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
                                 </div>
                                 <p class="caption">Running from the fire through the forest.</p>
                             </div>
@@ -1173,8 +1247,8 @@
                             <p>A mashup of bubble shooter and turn-based RPG combat. Pop bubbles to earn items, then use them in simple turn-based fights against four different enemies. Made for a "bubble" themed jam, again with a team of two. I handled most of the art again.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/halftone/gamejam_screenshot3.png" data-full="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
-                                    <img src="images/halftone/gamejam_screenshot4.png" data-full="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
+                                    <img src="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
+                                    <img src="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
                                 </div>
                                 <p class="caption">Popping bubbles for items, then spending them in a fight.</p>
                             </div>
@@ -1264,14 +1338,8 @@
             var box = document.getElementById('lightbox');
             var big = box.querySelector('img');
             document.querySelectorAll('.project-images img, figure img').forEach(function (img) {
-                var printed = img.getAttribute('src');
-                var full = img.getAttribute('data-full');
-                if (full) {
-                    img.addEventListener('mouseenter', function () { img.src = full; img.classList.add('full'); });
-                    img.addEventListener('mouseleave', function () { img.src = printed; img.classList.remove('full'); });
-                }
                 img.addEventListener('click', function () {
-                    big.src = full || img.src;
+                    big.src = img.src;
                     big.alt = img.alt;
                     box.classList.add('open');
                 });
