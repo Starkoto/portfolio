@@ -67,22 +67,6 @@
             box-shadow: inset 0 0 120px rgba(90, 70, 30, 0.14);
         }
 
-        .fold {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 100vh;
-            height: 14px;
-            margin-top: -7px;
-            pointer-events: none;
-            z-index: 40;
-            background: linear-gradient(to bottom,
-                rgba(255, 255, 255, 0) 0%,
-                rgba(255, 255, 255, 0.55) 42%,
-                rgba(70, 55, 25, 0.16) 52%,
-                rgba(70, 55, 25, 0.05) 62%,
-                rgba(255, 255, 255, 0) 100%);
-        }
 
         .container {
             max-width: 74rem;
@@ -802,6 +786,168 @@
             margin-bottom: 12px;
         }
 
+        /* Crossword */
+        .puzzle-wrap {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: calc(var(--gutter) * 1.5);
+            align-items: start;
+        }
+
+        .puzzle-intro {
+            font-family: 'Old Standard TT', Georgia, serif;
+            font-style: italic;
+            color: var(--ink-soft);
+            margin-bottom: 14px;
+        }
+
+        .xw {
+            --cell: min(2.2rem, calc((100vw - 3rem) / 12));
+            display: grid;
+            grid-template-columns: repeat(12, var(--cell));
+            grid-auto-rows: var(--cell);
+        }
+
+        .xw-cell {
+            position: relative;
+            border: 1px solid var(--ink);
+            margin: 0 -1px -1px 0;
+            background: #fbf8f1;
+        }
+
+        .xw-cell input {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font-family: 'Old Standard TT', Georgia, serif;
+            font-weight: 700;
+            font-size: calc(var(--cell) * 0.52);
+            text-transform: uppercase;
+            color: var(--ink);
+            padding-top: calc(var(--cell) * 0.12);
+            caret-color: transparent;
+            border-radius: 0;
+        }
+
+        .xw-cell input:focus {
+            outline: none;
+        }
+
+        .xw-cell.in-word {
+            background: var(--paper-dark);
+        }
+
+        .xw-cell.active {
+            background: #d9cfb6;
+        }
+
+        .xw-cell.wrong::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            pointer-events: none;
+            background: linear-gradient(to top right, transparent calc(50% - 1px), var(--ink) 50%, transparent calc(50% + 1px));
+            opacity: 0.6;
+        }
+
+        .xw-num {
+            position: absolute;
+            top: 1px;
+            left: 3px;
+            font-size: calc(var(--cell) * 0.3);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .xw-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .xw-buttons button {
+            font-family: 'Old Standard TT', Georgia, serif;
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            font-weight: 700;
+            background: transparent;
+            color: var(--ink);
+            border: 1px solid var(--ink);
+            padding: 6px 12px;
+            cursor: pointer;
+        }
+
+        .xw-buttons button:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .xw-status {
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .clues {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--gutter);
+        }
+
+        .clues h3 {
+            font-family: 'Old Standard TT', Georgia, serif;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            border-bottom: 1px solid var(--ink);
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+
+        .clues ol {
+            list-style: none;
+        }
+
+        .clues li {
+            font-size: 0.95rem;
+            line-height: 1.45;
+            padding: 5px 6px;
+            margin: 0 -6px 2px;
+            cursor: pointer;
+        }
+
+        .clues li b {
+            display: inline-block;
+            min-width: 1.4em;
+        }
+
+        .clues li.current {
+            background: var(--paper-dark);
+        }
+
+        .clues li.done {
+            color: var(--ink-faint);
+            text-decoration: line-through;
+            text-decoration-thickness: 1px;
+        }
+
+        @media (max-width: 860px) {
+            .puzzle-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 620px) {
+            .clues {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+
         /* Contact */
         .contact {
             margin-top: var(--row-space);
@@ -1028,7 +1174,6 @@
     </style>
 </head>
 <body>
-    <div class="fold" aria-hidden="true"></div>
     <div class="container">
         <header>
             <div class="folio">
@@ -1320,6 +1465,34 @@
             </div>
         </div>
 
+        <div class="row puzzle">
+            <section>
+                <p class="section-label">The Crossword</p>
+                <div class="puzzle-wrap">
+                    <div>
+                        <p class="puzzle-intro">Everything you need is somewhere on this page.</p>
+                        <div class="xw" id="xw" aria-label="Crossword grid"></div>
+                        <div class="xw-buttons">
+                            <button type="button" id="xw-check">Check</button>
+                            <button type="button" id="xw-reveal">Reveal</button>
+                            <button type="button" id="xw-clear">Clear</button>
+                            <span class="xw-status" id="xw-status" aria-live="polite"></span>
+                        </div>
+                    </div>
+                    <div class="clues">
+                        <div>
+                            <h3>Across</h3>
+                            <ol id="xw-across"></ol>
+                        </div>
+                        <div>
+                            <h3>Down</h3>
+                            <ol id="xw-down"></ol>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
         <section class="contact">
             <p class="section-label">Contact me</p>
             <p class="contact-text">Open to collaborations and new opportunities. Reach me at <a href="mailto:stanislavdenev3@gmail.com">stanislavdenev3@gmail.com</a></p>
@@ -1347,6 +1520,192 @@
             box.addEventListener('click', function () { box.classList.remove('open'); });
             document.addEventListener('keydown', function (e) {
                 if (e.key === 'Escape') box.classList.remove('open');
+            });
+        })();
+
+        (function () {
+            var ROWS = 7, COLS = 12;
+            var words = [
+                { a: 'PYTHON', r: 1, c: 0,  d: 'A', clue: 'Language the thesis simulation was written in' },
+                { a: 'AGENT',  r: 3, c: 7,  d: 'A', clue: 'Custom AI ___, what I build at Ingram Micro' },
+                { a: 'OTTER',  r: 4, c: 3,  d: 'A', clue: 'Escapes a forest fire in Fur and Flames' },
+                { a: 'GODOT',  r: 0, c: 4,  d: 'D', clue: 'Engine behind the game jam entries' },
+                { a: 'WIZARD', r: 0, c: 7,  d: 'D', clue: 'Who you play in the solo game project' },
+                { a: 'GNOME',  r: 2, c: 10, d: 'D', clue: '___ Balls, the bubble-themed jam game' }
+            ];
+            var grid = document.getElementById('xw');
+            if (!grid) return;
+            var cells = {};
+            var key = function (r, c) { return r + ',' + c; };
+
+            words.forEach(function (w) {
+                w.cells = [];
+                for (var i = 0; i < w.a.length; i++) {
+                    var r = w.d === 'D' ? w.r + i : w.r;
+                    var c = w.d === 'A' ? w.c + i : w.c;
+                    var k = key(r, c);
+                    if (!cells[k]) cells[k] = { r: r, c: c, ans: w.a[i], words: {} };
+                    cells[k].words[w.d] = w;
+                    w.cells.push(cells[k]);
+                }
+            });
+
+            var starts = [];
+            Object.keys(cells).forEach(function (k) {
+                var cell = cells[k];
+                words.forEach(function (w) {
+                    if (w.cells[0] === cell && starts.indexOf(cell) < 0) starts.push(cell);
+                });
+            });
+            starts.sort(function (x, y) { return x.r - y.r || x.c - y.c; });
+            starts.forEach(function (cell, i) { cell.num = i + 1; });
+            words.forEach(function (w) { w.num = w.cells[0].num; });
+
+            for (var r = 0; r < ROWS; r++) {
+                for (var c = 0; c < COLS; c++) {
+                    var cell = cells[key(r, c)];
+                    if (!cell) {
+                        grid.appendChild(document.createElement('div'));
+                        continue;
+                    }
+                    var box = document.createElement('div');
+                    box.className = 'xw-cell';
+                    if (cell.num) {
+                        var n = document.createElement('span');
+                        n.className = 'xw-num';
+                        n.textContent = cell.num;
+                        box.appendChild(n);
+                    }
+                    var input = document.createElement('input');
+                    input.setAttribute('maxlength', '1');
+                    input.setAttribute('autocomplete', 'off');
+                    input.setAttribute('autocapitalize', 'characters');
+                    input.setAttribute('aria-label', 'Row ' + (r + 1) + ', column ' + (c + 1));
+                    box.appendChild(input);
+                    grid.appendChild(box);
+                    cell.box = box;
+                    cell.input = input;
+                }
+            }
+
+            ['A', 'D'].forEach(function (d) {
+                var list = document.getElementById(d === 'A' ? 'xw-across' : 'xw-down');
+                words.filter(function (w) { return w.d === d; })
+                    .sort(function (x, y) { return x.num - y.num; })
+                    .forEach(function (w) {
+                        var li = document.createElement('li');
+                        li.innerHTML = '<b>' + w.num + '</b>' + w.clue + ' (' + w.a.length + ')';
+                        li.addEventListener('click', function () { select(w.cells[0], d); w.cells[0].input.focus(); });
+                        list.appendChild(li);
+                        w.li = li;
+                    });
+            });
+
+            var current = null, dir = 'A';
+            var status = document.getElementById('xw-status');
+
+            function wordOf(cell, d) { return cell.words[d] || cell.words[d === 'A' ? 'D' : 'A']; }
+
+            function select(cell, d) {
+                current = cell;
+                dir = cell.words[d] ? d : (d === 'A' ? 'D' : 'A');
+                Object.keys(cells).forEach(function (k) { cells[k].box.classList.remove('in-word', 'active'); });
+                words.forEach(function (w) { w.li.classList.remove('current'); });
+                var w = wordOf(cell, dir);
+                w.cells.forEach(function (x) { x.box.classList.add('in-word'); });
+                cell.box.classList.add('active');
+                w.li.classList.add('current');
+            }
+
+            function move(step) {
+                var w = wordOf(current, dir);
+                var i = w.cells.indexOf(current) + step;
+                if (i >= 0 && i < w.cells.length) w.cells[i].input.focus();
+            }
+
+            function refreshDone() {
+                var all = true;
+                words.forEach(function (w) {
+                    var ok = w.cells.every(function (x) { return x.input.value.toUpperCase() === x.ans; });
+                    w.li.classList.toggle('done', ok);
+                    if (!ok) all = false;
+                });
+                if (all) status.textContent = 'Solved. Nicely done.';
+                return all;
+            }
+
+            Object.keys(cells).forEach(function (k) {
+                var cell = cells[k];
+                cell.input.addEventListener('mousedown', function () {
+                    if (current === cell && cell.words.A && cell.words.D) {
+                        setTimeout(function () { select(cell, dir === 'A' ? 'D' : 'A'); }, 0);
+                    }
+                });
+                cell.input.addEventListener('focus', function () {
+                    setTimeout(function () { if (document.activeElement === cell.input) cell.input.select(); }, 0);
+                    if (current !== cell) select(cell, dir);
+                });
+                cell.input.addEventListener('input', function () {
+                    var v = cell.input.value.replace(/[^a-z]/gi, '').slice(-1).toUpperCase();
+                    cell.input.value = v;
+                    cell.box.classList.remove('wrong');
+                    status.textContent = '';
+                    refreshDone();
+                    if (v) move(1);
+                });
+                cell.input.addEventListener('keydown', function (e) {
+                    var r = cell.r, c = cell.c, t = null;
+                    if (/^[a-z]$/i.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
+                        e.preventDefault();
+                        cell.input.value = e.key.toUpperCase();
+                        cell.box.classList.remove('wrong');
+                        status.textContent = '';
+                        refreshDone();
+                        move(1);
+                        return;
+                    }
+                    if (e.key === 'Backspace' && !cell.input.value) { e.preventDefault(); move(-1); return; }
+                    if (e.key === 'ArrowRight') t = cells[key(r, c + 1)], dir = 'A';
+                    if (e.key === 'ArrowLeft') t = cells[key(r, c - 1)], dir = 'A';
+                    if (e.key === 'ArrowDown') t = cells[key(r + 1, c)], dir = 'D';
+                    if (e.key === 'ArrowUp') t = cells[key(r - 1, c)], dir = 'D';
+                    if (e.key.indexOf('Arrow') === 0) {
+                        e.preventDefault();
+                        if (t) t.input.focus(); else select(cell, dir);
+                    }
+                });
+            });
+
+            document.getElementById('xw-check').addEventListener('click', function () {
+                var wrong = 0, empty = 0;
+                Object.keys(cells).forEach(function (k) {
+                    var x = cells[k], v = x.input.value.toUpperCase();
+                    if (!v) { empty++; return; }
+                    var bad = v !== x.ans;
+                    x.box.classList.toggle('wrong', bad);
+                    if (bad) wrong++;
+                });
+                if (refreshDone()) return;
+                status.textContent = wrong ? wrong + (wrong === 1 ? ' letter is' : ' letters are') + ' wrong.' :
+                    'All good so far, ' + empty + ' to go.';
+            });
+
+            document.getElementById('xw-reveal').addEventListener('click', function () {
+                Object.keys(cells).forEach(function (k) {
+                    cells[k].input.value = cells[k].ans;
+                    cells[k].box.classList.remove('wrong');
+                });
+                refreshDone();
+                status.textContent = 'Revealed.';
+            });
+
+            document.getElementById('xw-clear').addEventListener('click', function () {
+                Object.keys(cells).forEach(function (k) {
+                    cells[k].input.value = '';
+                    cells[k].box.classList.remove('wrong');
+                });
+                refreshDone();
+                status.textContent = '';
             });
         })();
 
