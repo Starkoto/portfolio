@@ -16,6 +16,7 @@
             --ink-soft: #3d3a33;
             --ink-faint: #7a7466;
             --spot: #1b1914;
+            --pop: #8e1b1b;
             --rule: #1b1914;
             --gutter: 2.1rem;
             --row-space: 2.75rem;
@@ -108,7 +109,7 @@
         }
 
         .name span {
-            color: var(--spot);
+            color: var(--pop);
         }
 
         .tagline {
@@ -752,19 +753,7 @@
             color: var(--ink-soft);
         }
 
-        .status {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            background: var(--spot);
-            border-radius: 50%;
-            animation: pulse 2s ease-in-out infinite;
-        }
 
         /* Lightbox */
         .lightbox {
@@ -796,10 +785,6 @@
             to { opacity: 1; }
         }
 
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.35; }
-        }
 
         /* Responsive */
         @media (max-width: 1000px) {
@@ -1237,10 +1222,7 @@
         </section>
 
         <footer>
-            <div class="status">
-                <span class="status-dot"></span>
-                <span>Open to opportunities</span>
-            </div>
+            <span>Open to opportunities</span>
             <span>© 2026 Stanislav Denev</span>
         </footer>
     </div>
