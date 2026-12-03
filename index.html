@@ -16,7 +16,8 @@
             --ink-faint: #7a7466;
             --spot: #8e1b1b;
             --rule: #1b1914;
-            --gutter: 22px;
+            --gutter: 34px;
+            --row-space: 44px;
         }
 
         * {
@@ -159,14 +160,18 @@
 
         .row + .row {
             border-top: 1px solid var(--rule);
-            margin-top: 22px;
-            padding-top: 22px;
+            margin-top: var(--row-space);
+            padding-top: var(--row-space);
         }
 
         .cols {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             margin: 0 calc(var(--gutter) * -1) 0 calc(var(--gutter) * -1 - 1px);
+        }
+
+        .cols.two {
+            grid-template-columns: 1fr 1fr;
         }
 
         .cols > * {
@@ -189,7 +194,7 @@
             font-size: 1.75rem;
             line-height: 1.1;
             letter-spacing: -0.01em;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .lead .project-title {
@@ -204,7 +209,7 @@
             font-size: 1.02rem;
             line-height: 1.4;
             color: var(--ink-soft);
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .lead .project-desc {
@@ -216,8 +221,8 @@
             text-transform: uppercase;
             letter-spacing: 0.18em;
             color: var(--ink-faint);
-            padding: 6px 0;
-            margin-bottom: 14px;
+            padding: 7px 0;
+            margin-bottom: 20px;
             border-top: 1px solid var(--ink-faint);
             border-bottom: 1px solid var(--ink-faint);
         }
@@ -230,11 +235,11 @@
         }
 
         .project-details p {
-            font-size: 0.92rem;
-            line-height: 1.62;
+            font-size: 0.95rem;
+            line-height: 1.75;
             text-align: justify;
             hyphens: auto;
-            margin-bottom: 10px;
+            margin-bottom: 14px;
         }
 
         .project-details > p:first-of-type::first-letter,
@@ -248,17 +253,21 @@
             color: var(--ink);
         }
 
+        .lead .project-desc {
+            max-width: 860px;
+        }
+
         .lead .project-details {
-            column-count: 2;
+            column-count: 3;
             column-gap: calc(var(--gutter) * 2);
             column-rule: 1px solid var(--ink-faint);
         }
 
         .project-images {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 10px;
-            margin: 14px 0 6px;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin: 6px 0 22px;
         }
 
         .project-images:empty {
@@ -273,6 +282,7 @@
             background: var(--paper-dark);
             filter: grayscale(100%) contrast(1.08) sepia(12%);
             transition: filter 0.4s ease;
+            cursor: zoom-in;
         }
 
         .project-images img:hover {
@@ -281,7 +291,52 @@
 
         .project-images.phones {
             grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
+            gap: 18px;
+            max-width: 640px;
+        }
+
+        .budget .project-details {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            column-gap: var(--gutter);
+            align-items: start;
+        }
+
+        .budget .project-details .budget-text p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            float: left;
+            font-size: 3.3em;
+            line-height: 0.82;
+            padding: 5px 7px 0 0;
+        }
+
+        .budget .project-images.phones {
+            margin: 0;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 18, 14, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            z-index: 100;
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border: 6px solid var(--paper);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
         }
 
         /* Game jam: three stories side by side */
@@ -300,9 +355,9 @@
         .story-title {
             font-family: 'Playfair Display', serif;
             font-weight: 700;
-            font-size: 1.3rem;
+            font-size: 1.45rem;
             line-height: 1.15;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
 
         .story .project-images {
@@ -311,7 +366,7 @@
 
         .feature-head {
             text-align: center;
-            margin-bottom: 4px;
+            margin-bottom: 18px;
         }
 
         .feature-head .project-title {
@@ -335,8 +390,8 @@
         }
 
         .skill-group {
-            margin-bottom: 18px;
-            padding-bottom: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 18px;
             border-bottom: 1px dotted var(--ink-faint);
         }
 
@@ -361,7 +416,7 @@
             display: flex;
             align-items: baseline;
             gap: 8px;
-            margin-bottom: 2px;
+            margin-bottom: 5px;
         }
 
         .skill-group li::before {
@@ -383,7 +438,7 @@
 
         .about-text p {
             font-size: 0.98rem;
-            line-height: 1.65;
+            line-height: 1.75;
             text-align: justify;
             hyphens: auto;
             margin-bottom: 12px;
@@ -423,9 +478,9 @@
 
         /* ---------- Contact ---------- */
         .contact {
-            margin-top: 30px;
+            margin-top: var(--row-space);
             border: 3px double var(--ink);
-            padding: 6px 24px 26px;
+            padding: 10px 28px 34px;
             text-align: center;
         }
 
@@ -458,7 +513,7 @@
 
         /* ---------- Footer ---------- */
         footer {
-            margin-top: 34px;
+            margin-top: var(--row-space);
             padding: 10px 2px 0;
             border-top: 3px double var(--rule);
             display: flex;
@@ -495,48 +550,43 @@
         }
 
         /* ---------- Responsive ---------- */
-        @media (max-width: 900px) {
-            .cols {
-                grid-template-columns: 1fr 1fr;
+        @media (max-width: 1000px) {
+            .lead .project-details {
+                column-count: 2;
             }
 
-            .lead { grid-column: span 2; }
-            .span-3 { grid-column: span 2; }
-
-            .lead + .project {
-                grid-column: span 2;
-                margin-top: 22px;
-                padding-top: 22px;
-                border-top: 1px solid var(--ink-faint);
+            .budget .project-details {
+                display: block;
             }
 
-            .row-mid .project:last-child {
-                grid-column: span 2;
-                margin-top: 22px;
-                padding-top: 22px;
-                border-top: 1px solid var(--ink-faint);
+            .budget .project-images.phones {
+                margin: 6px 0 22px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            :root {
+                --gutter: 26px;
+                --row-space: 34px;
             }
 
+            .cols,
+            .cols.two,
             .stories {
-                grid-template-columns: 1fr 1fr;
+                display: block;
+                margin: 0;
             }
 
-            .stories .story:last-child {
-                grid-column: span 2;
-                margin-top: 22px;
-                padding-top: 22px;
-                border-top: 1px solid var(--ink-faint);
+            .cols > *,
+            .story {
+                padding: 0;
+                border-left: none;
             }
 
-            .stories .story:last-child .project-images {
-                grid-template-columns: 1fr 1fr;
-            }
-
-            .bottom .about { grid-column: span 2; }
-            .bottom .skills {
-                grid-column: span 2;
-                margin-top: 22px;
-                padding-top: 22px;
+            .cols > * + *,
+            .story + .story {
+                margin-top: var(--row-space);
+                padding-top: var(--row-space);
                 border-top: 1px solid var(--ink-faint);
             }
 
@@ -560,25 +610,6 @@
             .dateline {
                 flex-direction: column;
                 gap: 4px;
-            }
-
-            .cols,
-            .stories {
-                display: block;
-                margin: 0;
-            }
-
-            .cols > *,
-            .story {
-                padding: 0;
-                border-left: none;
-            }
-
-            .cols > * + *,
-            .story + .story {
-                margin-top: 22px;
-                padding-top: 22px;
-                border-top: 1px solid var(--ink-faint);
             }
 
             .lead .project-details {
@@ -631,7 +662,7 @@
 
             <div class="row">
                 <div class="cols">
-                    <article class="project lead span-2">
+                    <article class="project lead span-3">
                         <h2 class="project-title">University Thesis</h2>
                         <p class="project-desc">Adaptive pathfinding algorithm for continuously learning agents in a traffic network, aimed at detecting road congestion. Agents improve their routing decisions over time by learning from the environment.</p>
                         <div class="project-tech">
@@ -645,6 +676,11 @@
                         </div>
                     </article>
 
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="cols two">
                     <article class="project">
                         <h2 class="project-title">Collaborative Game</h2>
                         <p class="project-desc">Team project building a 2D metroidvania-style game. Responsible for game logic, design, and core development.</p>
@@ -661,11 +697,7 @@
                             <p>The game is an action-platformer with non-linear progression and souls-lite combat. Players face three types of enemies and must defeat three mini-bosses before taking on the final boss.</p>
                         </div>
                     </article>
-                </div>
-            </div>
 
-            <div class="row row-mid">
-                <div class="cols">
                     <article class="project">
                         <h2 class="project-title">LU Connect</h2>
                         <p class="project-desc">Secure, real-time chat application with encrypted messaging, file transfers, and multithreaded client handling.</p>
@@ -674,15 +706,20 @@
                             <span class="tech-tag">Multithreading</span>
                         </div>
                         <div class="project-details">
-                            <p>A real-time chat application built for a university concurrency module. Features secure authentication with password hashing, encrypted message storage, and file transfers supporting various formats.</p>
-                            <p>The server handles multiple clients concurrently using threading and semaphores, with an Observer pattern for broadcasting messages. The client has a Tkinter-based GUI with sound notifications.</p>
                             <div class="project-images">
                                 <img src="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
                             </div>
+                            <p>A real-time chat application built for a university concurrency module. Features secure authentication with password hashing, encrypted message storage, and file transfers supporting various formats.</p>
+                            <p>The server handles multiple clients concurrently using threading and semaphores, with an Observer pattern for broadcasting messages. The client has a Tkinter-based GUI with sound notifications.</p>
                         </div>
                     </article>
+                </div>
+            </div>
 
-                    <article class="project">
+            <div class="row row-mid">
+                <div class="cols">
+
+                    <article class="project budget span-2">
                         <h2 class="project-title">Budget Tracker</h2>
                         <p class="project-desc">Mobile app for tracking expenses and managing personal finances. Clean UI, local storage, and still actively adding features.</p>
                         <div class="project-tech">
@@ -691,8 +728,10 @@
                             <span class="tech-tag">Mobile</span>
                         </div>
                         <div class="project-details">
+                            <div class="budget-text">
                             <p>A simple mobile app to help with daily budgeting. Enter your spending and it calculates your remaining budget for the day, helping you avoid overspending.</p>
                             <p>Built this solo as a way to learn Dart and Flutter from scratch. UI redesign coming soon.</p>
+                            </div>
                             <div class="project-images phones">
                                 <img src="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
                                 <img src="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
@@ -755,7 +794,7 @@
             </div>
         </section>
 
-        <div class="row bottom" style="border-top: 1px solid var(--rule); margin-top: 26px; padding-top: 4px;">
+        <div class="row bottom" style="border-top: 1px solid var(--rule); margin-top: var(--row-space); padding-top: 10px;">
             <div class="cols">
                 <section class="about span-2">
                     <p class="section-label">About</p>
@@ -827,7 +866,25 @@
         </footer>
     </div>
 
+    <div class="lightbox" id="lightbox" aria-hidden="true"><img alt=""></div>
+
     <script>
+        (function () {
+            var box = document.getElementById('lightbox');
+            var big = box.querySelector('img');
+            document.querySelectorAll('.project-images img').forEach(function (img) {
+                img.addEventListener('click', function () {
+                    big.src = img.src;
+                    big.alt = img.alt;
+                    box.classList.add('open');
+                });
+            });
+            box.addEventListener('click', function () { box.classList.remove('open'); });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') box.classList.remove('open');
+            });
+        })();
+
         (function () {
             var el = document.getElementById('edition-date');
             if (!el) return;
