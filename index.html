@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stanislav Denev - Developer</title>
+    <meta name="description" content="Stanislav Denev, Computer Science graduate building AI agents at Ingram Micro. Projects in machine learning, game development and mobile apps.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
             --paper: #f3eee2;
-            --paper-dark: #e9e2d0;
+            --paper-dark: #e8e0cc;
             --ink: #1b1914;
             --ink-soft: #3d3a33;
             --ink-faint: #7a7466;
@@ -43,13 +44,18 @@
             color: inherit;
         }
 
+        ::selection {
+            background: var(--spot);
+            color: var(--paper);
+        }
+
         .container {
             max-width: 1180px;
             margin: 0 auto;
             padding: 36px 32px 48px;
         }
 
-        /* ---------- Masthead ---------- */
+        /* Masthead */
         header {
             text-align: center;
             animation: fadeIn 0.9s ease-out;
@@ -59,19 +65,42 @@
             border-top: 4px solid var(--rule);
         }
 
-        .rule-double {
-            border-top: 1px solid var(--rule);
-            border-bottom: 1px solid var(--rule);
-            height: 5px;
+        .nameplate {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 24px;
+            padding: 20px 0 12px;
         }
+
+        .ear {
+            border: 1px solid var(--ink);
+            padding: 8px 12px;
+            font-size: 0.7rem;
+            line-height: 1.45;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            max-width: 190px;
+        }
+
+        .ear strong {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            text-transform: none;
+            margin-top: 2px;
+        }
+
+        .ear-left { justify-self: start; text-align: left; }
+        .ear-right { justify-self: end; text-align: right; }
 
         .name {
             font-family: 'UnifrakturMaguntia', 'Old English Text MT', serif;
             font-weight: 400;
-            font-size: clamp(3.2rem, 10vw, 7.4rem);
+            font-size: clamp(3.2rem, 9vw, 7rem);
             line-height: 1;
             letter-spacing: 0.01em;
-            padding: 22px 0 14px;
         }
 
         .name span {
@@ -103,7 +132,6 @@
 
         .links {
             display: flex;
-            gap: 0;
         }
 
         .links a {
@@ -124,14 +152,54 @@
             text-underline-offset: 3px;
         }
 
-        .edition-date {
+        .edition {
             font-style: italic;
             text-transform: none;
             letter-spacing: 0.04em;
             font-size: 0.85rem;
         }
 
-        /* ---------- Section headings ---------- */
+        /* In brief */
+        .brief {
+            display: grid;
+            grid-template-columns: auto 1fr 1fr 1fr;
+            border-bottom: 1px solid var(--rule);
+            animation: fadeIn 0.9s ease-out 0.1s backwards;
+        }
+
+        .brief-label {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            background: var(--ink);
+            color: var(--paper);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            writing-mode: horizontal-tb;
+        }
+
+        .brief-item {
+            padding: 12px 20px;
+            font-size: 0.88rem;
+            line-height: 1.45;
+            border-left: 1px solid var(--ink-faint);
+        }
+
+        .brief-item:nth-child(2) {
+            border-left: none;
+        }
+
+        .brief-item b {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            color: var(--spot);
+            margin-right: 4px;
+        }
+
+        /* Section headings */
         .section-label {
             display: flex;
             align-items: center;
@@ -141,7 +209,7 @@
             font-size: 0.78rem;
             text-transform: uppercase;
             letter-spacing: 0.3em;
-            margin: 34px 0 18px;
+            margin: 34px 0 22px;
         }
 
         .section-label::before,
@@ -153,7 +221,7 @@
             height: 4px;
         }
 
-        /* ---------- Column grid with vertical rules ---------- */
+        /* Column grid with vertical rules */
         .row {
             overflow: hidden;
         }
@@ -183,9 +251,18 @@
         .span-2 { grid-column: span 2; }
         .span-3 { grid-column: span 3; }
 
-        /* ---------- Articles ---------- */
+        /* Articles */
         .project {
             animation: fadeIn 0.9s ease-out backwards;
+        }
+
+        .kicker {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.24em;
+            color: var(--spot);
+            font-weight: 700;
+            margin-bottom: 6px;
         }
 
         .project-title {
@@ -198,8 +275,16 @@
         }
 
         .lead .project-title {
-            font-size: clamp(2.4rem, 5vw, 3.6rem);
-            line-height: 1;
+            font-size: clamp(2.6rem, 6vw, 4.4rem);
+            line-height: 0.98;
+            margin-bottom: 10px;
+        }
+
+        .lead .subhead {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            line-height: 1.25;
             margin-bottom: 12px;
         }
 
@@ -213,7 +298,8 @@
         }
 
         .lead .project-desc {
-            font-size: 1.22rem;
+            font-size: 1.2rem;
+            max-width: 880px;
         }
 
         .project-tech {
@@ -243,7 +329,9 @@
         }
 
         .project-details > p:first-of-type::first-letter,
-        .story > p:first-of-type::first-letter {
+        .story > p:first-of-type::first-letter,
+        .lead-text > p:first-of-type::first-letter,
+        .budget-text > p:first-of-type::first-letter {
             font-family: 'Playfair Display', serif;
             font-weight: 900;
             float: left;
@@ -253,25 +341,155 @@
             color: var(--ink);
         }
 
-        .lead .project-desc {
-            max-width: 860px;
+        .more {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 18px;
+            margin-top: 4px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            font-weight: 700;
         }
 
-        .lead .project-details {
-            column-count: 3;
-            column-gap: calc(var(--gutter) * 2);
+        .more a {
+            text-decoration: none;
+            border-bottom: 1px solid var(--spot);
+            padding-bottom: 1px;
+            transition: color 0.2s ease;
+        }
+
+        .more a::after {
+            content: ' \2192';
+            color: var(--spot);
+        }
+
+        .more a:hover {
+            color: var(--spot);
+        }
+
+        /* Lead story layout */
+        .lead-body {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: calc(var(--gutter) * 2);
+            align-items: start;
+        }
+
+        .lead-text {
+            column-count: 2;
+            column-gap: var(--gutter);
             column-rule: 1px solid var(--ink-faint);
+        }
+
+        .lead-text p {
+            font-size: 0.95rem;
+            line-height: 1.75;
+            text-align: justify;
+            hyphens: auto;
+            margin-bottom: 14px;
+        }
+
+        .lead-text .pull-quote {
+            hyphens: none;
+            break-inside: avoid;
+            border-top: 3px solid var(--ink);
+            border-bottom: 1px solid var(--ink);
+            margin: 6px 0 16px;
+            padding: 12px 0 14px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.32rem;
+            line-height: 1.3;
+            text-align: left !important;
+        }
+
+        .pull-quote::before {
+            content: '\201C';
+            color: var(--spot);
+            font-size: 2.2em;
+            line-height: 0;
+            vertical-align: -0.38em;
+            margin-right: 2px;
+        }
+
+        .lead-side figure {
+            margin: 0 0 18px;
+        }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border: 1px solid var(--ink);
+            padding: 4px;
+            background: #fff;
+            cursor: zoom-in;
+        }
+
+        figcaption,
+        .caption {
+            font-size: 0.78rem;
+            font-style: italic;
+            color: var(--ink-soft);
+            line-height: 1.45;
+            margin-top: 7px;
+            padding-left: 9px;
+            border-left: 2px solid var(--spot);
+        }
+
+        .stat-box {
+            border: 1px solid var(--ink);
+            outline: 1px solid var(--ink);
+            outline-offset: 3px;
+            margin: 4px 4px 22px;
+            padding: 4px 16px;
+        }
+
+        .stat-box h4 {
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            text-align: center;
+            padding: 8px 0 6px;
+            border-bottom: 1px solid var(--ink-faint);
+        }
+
+        .stat {
+            display: grid;
+            grid-template-columns: 112px 1fr;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 0;
+            border-bottom: 1px dotted var(--ink-faint);
+        }
+
+        .stat:last-child {
+            border-bottom: none;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 2rem;
+            line-height: 1;
+            color: var(--spot);
+            text-align: right;
+        }
+
+        .stat-text {
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        /* Images */
+        .shot {
+            margin: 6px 0 22px;
         }
 
         .project-images {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
             gap: 16px;
-            margin: 6px 0 22px;
-        }
-
-        .project-images:empty {
-            display: none;
         }
 
         .project-images img {
@@ -292,7 +510,6 @@
         .project-images.phones {
             grid-template-columns: repeat(3, 1fr);
             gap: 18px;
-            max-width: 640px;
         }
 
         .budget .project-details {
@@ -302,44 +519,47 @@
             align-items: start;
         }
 
-        .budget .project-details .budget-text p:first-of-type::first-letter {
-            font-family: 'Playfair Display', serif;
-            font-weight: 900;
-            float: left;
-            font-size: 3.3em;
-            line-height: 0.82;
-            padding: 5px 7px 0 0;
-        }
-
-        .budget .project-images.phones {
+        .budget .shot {
             margin: 0;
         }
 
-        /* Lightbox */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(20, 18, 14, 0.88);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 32px;
-            z-index: 100;
-            cursor: zoom-out;
+        /* Solo game */
+        .wip-box {
+            border: 1px dashed var(--ink-faint);
+            padding: 14px 16px;
+            margin: 4px 0 16px;
+            text-align: center;
         }
 
-        .lightbox.open {
+        .elements {
             display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 8px;
         }
 
-        .lightbox img {
-            max-width: 100%;
-            max-height: 100%;
-            border: 6px solid var(--paper);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        .elements span {
+            font-size: 0.64rem;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            border: 1px solid var(--ink);
+            padding: 3px 8px;
         }
 
-        /* Game jam: three stories side by side */
+        .wip-box p {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            margin: 0 !important;
+            text-align: center !important;
+        }
+
+        .wip-box p em {
+            color: var(--spot);
+        }
+
+        /* Game jam stories */
         .stories {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -384,8 +604,14 @@
             padding: 6px 18px;
         }
 
-        /* ---------- Skills (sidebar) ---------- */
-        .skills .section-label {
+        .feature-head .more {
+            justify-content: center;
+            margin-top: -6px;
+        }
+
+        /* Skills */
+        .skills .section-label,
+        .about .section-label {
             margin-top: 0;
         }
 
@@ -425,11 +651,7 @@
             font-size: 0.8rem;
         }
 
-        /* ---------- About ---------- */
-        .about .section-label {
-            margin-top: 0;
-        }
-
+        /* About */
         .about-content {
             display: grid;
             grid-template-columns: 1.6fr 1fr;
@@ -441,7 +663,7 @@
             line-height: 1.75;
             text-align: justify;
             hyphens: auto;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
         .about-text p:first-child::first-letter {
@@ -473,10 +695,11 @@
             font-family: 'Playfair Display', serif;
             font-weight: 700;
             font-size: 1rem;
+            line-height: 1.3;
             margin-bottom: 12px;
         }
 
-        /* ---------- Contact ---------- */
+        /* Contact */
         .contact {
             margin-top: var(--row-space);
             border: 3px double var(--ink);
@@ -511,7 +734,7 @@
             text-decoration-thickness: 2px;
         }
 
-        /* ---------- Footer ---------- */
+        /* Footer */
         footer {
             margin-top: var(--row-space);
             padding: 10px 2px 0;
@@ -539,6 +762,31 @@
             animation: pulse 2s ease-in-out infinite;
         }
 
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 18, 14, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 32px;
+            z-index: 100;
+            cursor: zoom-out;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border: 6px solid var(--paper);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            background: #fff;
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
@@ -549,18 +797,51 @@
             50% { opacity: 0.35; }
         }
 
-        /* ---------- Responsive ---------- */
+        /* Responsive */
         @media (max-width: 1000px) {
-            .lead .project-details {
-                column-count: 2;
+            .lead-body {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .lead-side {
+                display: grid;
+                grid-template-columns: 1.3fr 1fr;
+                gap: var(--gutter);
+                align-items: start;
             }
 
             .budget .project-details {
                 display: block;
             }
 
-            .budget .project-images.phones {
+            .budget .shot {
                 margin: 6px 0 22px;
+            }
+
+            .ear {
+                max-width: 150px;
+                font-size: 0.62rem;
+            }
+
+            .brief {
+                grid-template-columns: 1fr;
+            }
+
+            .brief-label {
+                padding: 6px 12px;
+                justify-content: center;
+            }
+
+            .brief-item,
+            .brief-item:nth-child(2) {
+                border-left: none;
+                border-top: 1px solid var(--ink-faint);
+                padding: 9px 4px;
+            }
+
+            .brief-item:nth-child(2) {
+                border-top: none;
             }
         }
 
@@ -568,6 +849,15 @@
             :root {
                 --gutter: 26px;
                 --row-space: 34px;
+            }
+
+            .nameplate {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .ear {
+                display: none;
             }
 
             .cols,
@@ -612,8 +902,12 @@
                 gap: 4px;
             }
 
-            .lead .project-details {
+            .lead-text {
                 column-count: 1;
+            }
+
+            .lead-side {
+                display: block;
             }
 
             .about-content,
@@ -622,8 +916,13 @@
             }
 
             .project-details p,
-            .about-text p {
+            .about-text p,
+            .lead-text p {
                 text-align: left;
+            }
+
+            .stat {
+                grid-template-columns: 90px 1fr;
             }
 
             footer {
@@ -645,38 +944,76 @@
     <div class="container">
         <header>
             <div class="rule-thick"></div>
-            <h1 class="name">Stanislav Denev<span>.</span></h1>
-            <p class="tagline">Computer Science student with a particular interest in machine learning, game dev, and mobile apps. Usually working on whatever seems interesting at the time.</p>
+            <div class="nameplate">
+                <div class="ear ear-left">
+                    BSc (Hons) Computer Science
+                    <strong>Lancaster University</strong>
+                </div>
+                <h1 class="name">Stanislav Denev<span>.</span></h1>
+                <div class="ear ear-right">
+                    Now building AI agents at
+                    <strong>Ingram Micro</strong>
+                </div>
+            </div>
+            <p class="tagline">Computer Science graduate with a particular interest in machine learning, game dev, and mobile apps. Usually working on whatever seems interesting at the time.</p>
             <div class="dateline">
                 <nav class="links">
-                    <a href="https://github.com/Starkoto" target="_blank">GitHub</a>
+                    <a href="https://github.com/Starkoto" target="_blank" rel="noopener">GitHub</a>
                     <a href="mailto:stanislavdenev3@gmail.com">Email</a>
-                    <a href="https://stark0305.itch.io/" target="_blank">itch.io</a>
+                    <a href="https://stark0305.itch.io/" target="_blank" rel="noopener">itch.io</a>
                 </nav>
-                <span class="edition-date" id="edition-date"></span>
+                <span class="edition"><span id="edition-date"></span> &middot; Sofia Edition</span>
             </div>
         </header>
+
+        <aside class="brief">
+            <div class="brief-label">In Brief</div>
+            <p class="brief-item"><b>Graduated.</b> Finished my Computer Science degree at Lancaster University with Upper Second Class Honours.</p>
+            <p class="brief-item"><b>Interning.</b> Now at Ingram Micro in Sofia, building custom AI agents that help solve problems around the company.</p>
+            <p class="brief-item"><b>Applying.</b> Looking at master's programmes abroad for the next step.</p>
+        </aside>
 
         <section class="projects">
             <p class="section-label">Projects</p>
 
             <div class="row">
-                <div class="cols">
-                    <article class="project lead span-3">
-                        <h2 class="project-title">University Thesis</h2>
-                        <p class="project-desc">Adaptive pathfinding algorithm for continuously learning agents in a traffic network, aimed at detecting road congestion. Agents improve their routing decisions over time by learning from the environment.</p>
-                        <div class="project-tech">
-                            <span class="tech-tag">Python</span>
-                            <span class="tech-tag">In Progress</span>
+                <article class="project lead">
+                    <p class="kicker">Dissertation</p>
+                    <h2 class="project-title">University Thesis</h2>
+                    <p class="subhead">Adaptive Pathfinding with Learning Agents in Traffic Networks</p>
+                    <p class="project-desc">An adaptive pathfinding algorithm for driver agents that keep learning from the roads they use. Each driver builds up a memory of the network and uses it, along with their own personality, to pick routes that avoid congestion.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">NetworkX</span>
+                        <span class="tech-tag">Matplotlib</span>
+                        <span class="tech-tag">Completed</span>
+                    </div>
+                    <div class="lead-body">
+                        <div class="lead-text">
+                            <p>A traffic simulation where autonomous driver agents learn from experience and personalise their route choices - mimicking how real drivers navigate rather than just finding the shortest path. It extends A* with a cost function that is different for every driver.</p>
+                            <p>Each driver has memory (remembering actual speeds and stress on every road they have used) and personality traits (stress tolerance, familiarity preference, learning rate) that shape their routing decisions. Roads dynamically slow down as traffic increases, creating realistic congestion that drivers learn to avoid or tolerate based on their individual preferences.</p>
+                            <p class="pull-quote">A relatively simple extension to a well-established algorithm can produce more realistic driver behaviour.</p>
+                            <p>I tested it against standard A* in a set of controlled experiments. A single adaptive driver learned to avoid a congested road and cut its trip time by 8.57%. In a full run with 80 drivers on an irregular network, the adaptive population finished trips 5.7% faster and spread traffic onto roads that A* drivers ignored.</p>
+                            <p>A mixed population of explorers, habitual, cautious and balanced drivers did best of all, beating both A* and a population of identical adaptive drivers. The simulation also reproduced Braess's Paradox, which validates it against established traffic theory. It also exposed a limitation: queuing time is not stored in memory, so the drivers could not learn their way out of it.</p>
                         </div>
-                        <div class="project-details">
-                            <p>A traffic simulation where autonomous driver agents learn from experience and personalise their route choices - mimicking how real drivers navigate rather than just finding the shortest path.</p>
-                            <p>Each driver has memory (remembering actual speeds on roads) and personality traits (stress tolerance, familiarity preference, learning rate) that shape their routing decisions. Roads dynamically slow down as traffic increases, creating realistic congestion that drivers learn to avoid or tolerate based on their individual preferences.</p>
-                            <p>The system is evaluated against standard A* pathfinding and tested with Braess's Paradox scenarios to validate realistic traffic patterns.</p>
+                        <div class="lead-side">
+                            <figure>
+                                <img src="images/thesis_network.png" alt="Two snapshots of the simulated road network: all A* drivers on the left, all adaptive drivers on the right">
+                                <figcaption>The same network after a full run. Left: every driver uses standard A*. Right: adaptive drivers with random personalities spread the load across more roads.</figcaption>
+                            </figure>
+                            <div class="stat-box">
+                                <h4>By the numbers</h4>
+                                <div class="stat"><span class="stat-num">8.57%</span><span class="stat-text">faster trips for a learning driver compared with static A*</span></div>
+                                <div class="stat"><span class="stat-num">+64%</span><span class="stat-text">more unique routes used across the network by adaptive drivers</span></div>
+                                <div class="stat"><span class="stat-num">11.8%</span><span class="stat-text">extra gain when the drivers have mixed personalities</span></div>
+                            </div>
+                            <div class="more">
+                                <a href="files/Adaptive_Pathfinding_with_Learning_Agents.pdf" target="_blank" rel="noopener">Read the dissertation</a>
+                                <a href="https://github.com/Starkoto/TYP" target="_blank" rel="noopener">Source code</a>
+                            </div>
                         </div>
-                    </article>
-
-                </div>
+                    </div>
+                </article>
             </div>
 
             <div class="row">
@@ -690,11 +1027,17 @@
                             <span class="tech-tag">Team Project</span>
                         </div>
                         <div class="project-details">
-                            <div class="project-images">
-                                <img src="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
+                            <div class="shot">
+                                <div class="project-images">
+                                    <img src="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
+                                </div>
+                                <p class="caption">Exploring one of the game's interconnected levels.</p>
                             </div>
                             <p>A group project for my second year at university where I took on roles as designer, developer, and project manager in a team of five. It was a great opportunity to deepen my knowledge of Java and Git, and my first time working with LibGDX.</p>
                             <p>The game is an action-platformer with non-linear progression and souls-lite combat. Players face three types of enemies and must defeat three mini-bosses before taking on the final boss.</p>
+                            <div class="more">
+                                <a href="https://github.com/Starkoto/Group-Project" target="_blank" rel="noopener">Source code</a>
+                            </div>
                         </div>
                     </article>
 
@@ -706,19 +1049,24 @@
                             <span class="tech-tag">Multithreading</span>
                         </div>
                         <div class="project-details">
-                            <div class="project-images">
-                                <img src="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
+                            <div class="shot">
+                                <div class="project-images">
+                                    <img src="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
+                                </div>
+                                <p class="caption">Chat history in the Tkinter client.</p>
                             </div>
                             <p>A real-time chat application built for a university concurrency module. Features secure authentication with password hashing, encrypted message storage, and file transfers supporting various formats.</p>
                             <p>The server handles multiple clients concurrently using threading and semaphores, with an Observer pattern for broadcasting messages. The client has a Tkinter-based GUI with sound notifications.</p>
+                            <div class="more">
+                                <a href="https://github.com/Starkoto/LU-Connect" target="_blank" rel="noopener">Source code</a>
+                            </div>
                         </div>
                     </article>
                 </div>
             </div>
 
-            <div class="row row-mid">
+            <div class="row">
                 <div class="cols">
-
                     <article class="project budget span-2">
                         <h2 class="project-title">Budget Tracker</h2>
                         <p class="project-desc">Mobile app for tracking expenses and managing personal finances. Clean UI, local storage, and still actively adding features.</p>
@@ -729,26 +1077,37 @@
                         </div>
                         <div class="project-details">
                             <div class="budget-text">
-                            <p>A simple mobile app to help with daily budgeting. Enter your spending and it calculates your remaining budget for the day, helping you avoid overspending.</p>
-                            <p>Built this solo as a way to learn Dart and Flutter from scratch. UI redesign coming soon.</p>
+                                <p>A simple mobile app to help with daily budgeting. Enter your spending and it calculates your remaining budget for the day, helping you avoid overspending.</p>
+                                <p>Built this solo as a way to learn Dart and Flutter from scratch. UI redesign coming soon.</p>
                             </div>
-                            <div class="project-images phones">
-                                <img src="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
-                                <img src="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
-                                <img src="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
+                            <div class="shot">
+                                <div class="project-images phones">
+                                    <img src="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
+                                    <img src="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
+                                    <img src="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
+                                </div>
+                                <p class="caption">Daily budget, adding an expense, and recent spending.</p>
                             </div>
                         </div>
                     </article>
 
                     <article class="project">
+                        <p class="kicker">Work in progress</p>
                         <h2 class="project-title">Solo Game Project</h2>
-                        <p class="project-desc">A personal game development project currently in the works. More details coming soon.</p>
+                        <p class="project-desc">A wizard roguelike where you combine spells to create new ones.</p>
                         <div class="project-tech">
                             <span class="tech-tag">GDScript</span>
                             <span class="tech-tag">Godot</span>
                             <span class="tech-tag">Work in Progress</span>
                         </div>
                         <div class="project-details">
+                            <div class="wip-box">
+                                <div class="elements">
+                                    <span>Earth</span><span>Fire</span><span>Air</span><span>Water</span><span>Ice</span><span>Electricity</span>
+                                </div>
+                                <p>Fireball + tornado = <em>fire tornado</em></p>
+                            </div>
+                            <p>You play as a wizard with six elements to work with, and mixing them is the core of the game. Between fights you choose where to travel on a map and rest at taverns or camps along the way.</p>
                             <p>More details about this project coming soon.</p>
                         </div>
                     </article>
@@ -764,29 +1123,41 @@
                             <span class="tech-tag">GDScript</span>
                             <span class="tech-tag">Godot</span>
                         </div>
+                        <div class="more">
+                            <a href="https://stark0305.itch.io/" target="_blank" rel="noopener">Play them on itch.io</a>
+                        </div>
                     </div>
                     <div class="stories">
                         <div class="story project-details">
                             <h3 class="story-title">The Golden Mask</h3>
                             <p>A spatial deduction puzzle game where you piece together clues from journal entries to find hidden mask fragments. My most recent game jam and first solo entry - I handled the story, art, and programming myself.</p>
-                            <div class="project-images">
-                                <img src="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
-                                <img src="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
+                            <div class="shot">
+                                <div class="project-images">
+                                    <img src="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
+                                    <img src="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
+                                </div>
+                                <p class="caption">The journal and the map where the mask fragments are hidden.</p>
                             </div>
                         </div>
                         <div class="story project-details">
                             <h3 class="story-title">Fur and Flames</h3>
                             <p>A 2D platformer where you play as an otter escaping a forest fire. A heat meter constantly rises in the sun - hide in shadows to cool down and survive. This was my first game jam, made in 48 hours for a speedrunning-themed game jam with a team of two. I handled all the art myself.</p>
-                            <div class="project-images">
-                                <img src="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
+                            <div class="shot">
+                                <div class="project-images">
+                                    <img src="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
+                                </div>
+                                <p class="caption">Running from the fire through the forest.</p>
                             </div>
                         </div>
                         <div class="story project-details">
                             <h3 class="story-title">Gnome Balls</h3>
                             <p>A mashup of bubble shooter and turn-based RPG combat. Pop bubbles to earn items, then use them in simple turn-based fights against four different enemies. Made for a "bubble" themed jam, again with a team of two. I handled most of the art again.</p>
-                            <div class="project-images">
-                                <img src="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
-                                <img src="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
+                            <div class="shot">
+                                <div class="project-images">
+                                    <img src="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
+                                    <img src="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
+                                </div>
+                                <p class="caption">Popping bubbles for items, then spending them in a fight.</p>
                             </div>
                         </div>
                     </div>
@@ -800,16 +1171,18 @@
                     <p class="section-label">About</p>
                     <div class="about-content">
                         <div class="about-text">
-                            <p>I'm finishing up my Computer Science degree at Lancaster University, where I've been learning about AI, distributed systems, computer vision, and software design.</p>
-                            <p>Currently, I'm developing an adaptive pathfinding algorithm for my bachelor's thesis. Rather than using static algorithms, I've been building agents that learn from live traffic patterns to navigate more efficiently over time. I've really enjoyed the mental challenge of this project; it has been a true test of everything I know about software design and development.</p>
+                            <p>I graduated from Lancaster University with a 2:1 in Computer Science, where I studied AI, distributed systems, computer vision, and software design. My dissertation was on adaptive pathfinding, building driver agents that learn from live traffic and get better at navigating over time. It was the biggest test of everything I knew about software design, and the project I enjoyed the most.</p>
+                            <p>Right now I'm doing an internship at Ingram Micro in Sofia, where I develop custom AI agents that help with real problems inside the company. Alongside that I'm applying for master's programmes abroad, and in my free time I'm working on a wizard roguelike in Godot.</p>
                         </div>
                         <dl class="about-details">
                             <dt>Currently</dt>
-                            <dd>Final year @ Lancaster University</dd>
-                            <dt>Graduating</dt>
-                            <dd>August 2026</dd>
+                            <dd>Intern @ Ingram Micro, building AI agents</dd>
+                            <dt>Degree</dt>
+                            <dd>BSc (Hons) Computer Science, Upper Second Class</dd>
+                            <dt>Next</dt>
+                            <dd>Master's degree abroad</dd>
                             <dt>Location</dt>
-                            <dd>Germany / Bulgaria</dd>
+                            <dd>Sofia, Bulgaria</dd>
                             <dt>Languages</dt>
                             <dd>English, Bulgarian</dd>
                         </dl>
@@ -835,12 +1208,14 @@
                                 <li>Flutter</li>
                                 <li>LibGDX</li>
                                 <li>Godot</li>
+                                <li>NetworkX</li>
                                 <li>Git</li>
                             </ul>
                         </div>
                         <div class="skill-group">
                             <h3>Areas of Interest</h3>
                             <ul>
+                                <li>AI Agents</li>
                                 <li>Machine Learning</li>
                                 <li>Game Development</li>
                                 <li>Mobile Apps</li>
@@ -854,13 +1229,13 @@
 
         <section class="contact">
             <p class="section-label">Contact me</p>
-            <p class="contact-text">Open to internships or collaborations. Reach me at <a href="mailto:stanislavdenev3@gmail.com">stanislavdenev3@gmail.com</a></p>
+            <p class="contact-text">Open to collaborations and new opportunities. Reach me at <a href="mailto:stanislavdenev3@gmail.com">stanislavdenev3@gmail.com</a></p>
         </section>
 
         <footer>
             <div class="status">
                 <span class="status-dot"></span>
-                <span>Open to work</span>
+                <span>Open to opportunities</span>
             </div>
             <span>© 2026 Stanislav Denev</span>
         </footer>
@@ -872,7 +1247,7 @@
         (function () {
             var box = document.getElementById('lightbox');
             var big = box.querySelector('img');
-            document.querySelectorAll('.project-images img').forEach(function (img) {
+            document.querySelectorAll('.project-images img, figure img').forEach(function (img) {
                 img.addEventListener('click', function () {
                     big.src = img.src;
                     big.alt = img.alt;
