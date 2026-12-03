@@ -66,6 +66,16 @@
             animation: fadeIn 0.9s ease-out;
         }
 
+        .folio {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.66rem;
+            text-transform: uppercase;
+            letter-spacing: 0.22em;
+            color: var(--ink-soft);
+            padding: 0 2px 6px;
+        }
+
         .rule-thick {
             border-top: 4px solid var(--rule);
         }
@@ -231,10 +241,27 @@
             overflow: hidden;
         }
 
-        .row + .row {
-            border-top: 1px solid var(--rule);
+        .row + .row,
+        .row.bottom {
             margin-top: var(--row-space);
-            padding-top: var(--row-space);
+        }
+
+        .row + .row::before,
+        .row.bottom::before {
+            content: '\2766';
+            display: block;
+            text-align: center;
+            font-family: 'Old Standard TT', 'Segoe UI Symbol', 'DejaVu Sans', serif;
+            font-size: 1.15rem;
+            line-height: 1;
+            margin-bottom: var(--row-space);
+            background:
+                linear-gradient(var(--rule), var(--rule)) left center / calc(50% - 1.6rem) 1px no-repeat,
+                linear-gradient(var(--rule), var(--rule)) right center / calc(50% - 1.6rem) 1px no-repeat;
+        }
+
+        .row.bottom::before {
+            margin-bottom: 1.2rem;
         }
 
         .cols {
@@ -503,12 +530,11 @@
             border: 1px solid var(--ink);
             padding: 3px;
             background: var(--paper-dark);
-            filter: grayscale(100%) contrast(1.08) sepia(12%);
-            transition: filter 0.4s ease;
+            filter: sepia(14%);
             cursor: zoom-in;
         }
 
-        .project-images img:hover {
+        .project-images img.full {
             filter: none;
         }
 
@@ -932,6 +958,10 @@
 <body>
     <div class="container">
         <header>
+            <div class="folio">
+                <span>Vol. I &middot; No. 1</span>
+                <span>Price: Free</span>
+            </div>
             <div class="rule-thick"></div>
             <div class="nameplate">
                 <div class="ear ear-left">
@@ -1018,7 +1048,7 @@
                         <div class="project-details">
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
+                                    <img src="images/halftone/CG_screenshot21.png" data-full="images/CG_screenshot21.png" alt="Collaborative Game Screenshot">
                                 </div>
                                 <p class="caption">Exploring one of the game's interconnected levels.</p>
                             </div>
@@ -1040,7 +1070,7 @@
                         <div class="project-details">
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
+                                    <img src="images/halftone/luconnect_screenshot2.png" data-full="images/luconnect_screenshot2.png" alt="LU Connect Screenshot">
                                 </div>
                                 <p class="caption">Chat history in the Tkinter client.</p>
                             </div>
@@ -1071,9 +1101,9 @@
                             </div>
                             <div class="shot">
                                 <div class="project-images phones">
-                                    <img src="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
-                                    <img src="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
-                                    <img src="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
+                                    <img src="images/halftone/budget_screenshot1.png" data-full="images/budget_screenshot1.png" alt="Budget Tracker Screenshot1">
+                                    <img src="images/halftone/budget_screenshot21.png" data-full="images/budget_screenshot21.png" alt="Budget Tracker Screenshot2">
+                                    <img src="images/halftone/budget_screenshot3.png" data-full="images/budget_screenshot3.png" alt="Budget Tracker Screenshot3">
                                 </div>
                                 <p class="caption">Daily budget, adding an expense, and recent spending.</p>
                             </div>
@@ -1122,8 +1152,8 @@
                             <p>A spatial deduction puzzle game where you piece together clues from journal entries to find hidden mask fragments. My most recent game jam and first solo entry - I handled the story, art, and programming myself.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
-                                    <img src="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
+                                    <img src="images/halftone/gamejam_screenshot5.png" data-full="images/gamejam_screenshot5.png" alt="Game 3 Screenshot 1">
+                                    <img src="images/halftone/gamejam_screenshot6.png" data-full="images/gamejam_screenshot6.png" alt="Game 3 Screenshot 2">
                                 </div>
                                 <p class="caption">The journal and the map where the mask fragments are hidden.</p>
                             </div>
@@ -1133,7 +1163,7 @@
                             <p>A 2D platformer where you play as an otter escaping a forest fire. A heat meter constantly rises in the sun - hide in shadows to cool down and survive. This was my first game jam, made in 48 hours for a speedrunning-themed game jam with a team of two. I handled all the art myself.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
+                                    <img src="images/halftone/gamejam_screenshot1.png" data-full="images/gamejam_screenshot1.png" alt="Game 1 Screenshot">
                                 </div>
                                 <p class="caption">Running from the fire through the forest.</p>
                             </div>
@@ -1143,8 +1173,8 @@
                             <p>A mashup of bubble shooter and turn-based RPG combat. Pop bubbles to earn items, then use them in simple turn-based fights against four different enemies. Made for a "bubble" themed jam, again with a team of two. I handled most of the art again.</p>
                             <div class="shot">
                                 <div class="project-images">
-                                    <img src="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
-                                    <img src="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
+                                    <img src="images/halftone/gamejam_screenshot3.png" data-full="images/gamejam_screenshot3.png" alt="Game 2 Screenshot 1">
+                                    <img src="images/halftone/gamejam_screenshot4.png" data-full="images/gamejam_screenshot4.png" alt="Game 2 Screenshot 2">
                                 </div>
                                 <p class="caption">Popping bubbles for items, then spending them in a fight.</p>
                             </div>
@@ -1154,7 +1184,7 @@
             </div>
         </section>
 
-        <div class="row bottom" style="border-top: 1px solid var(--rule); margin-top: var(--row-space); padding-top: 10px;">
+        <div class="row bottom">
             <div class="cols">
                 <section class="about span-2">
                     <p class="section-label">About</p>
@@ -1234,8 +1264,14 @@
             var box = document.getElementById('lightbox');
             var big = box.querySelector('img');
             document.querySelectorAll('.project-images img, figure img').forEach(function (img) {
+                var printed = img.getAttribute('src');
+                var full = img.getAttribute('data-full');
+                if (full) {
+                    img.addEventListener('mouseenter', function () { img.src = full; img.classList.add('full'); });
+                    img.addEventListener('mouseleave', function () { img.src = printed; img.classList.remove('full'); });
+                }
                 img.addEventListener('click', function () {
-                    big.src = img.src;
+                    big.src = full || img.src;
                     big.alt = img.alt;
                     box.classList.add('open');
                 });
